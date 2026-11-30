@@ -51,7 +51,7 @@ variable "ssh_become" {
 
 variable "velociraptor_version" {
   type        = string
-  default     = "0.77.3"
+  default     = "0.77.4"
   description = "Velociraptor release to install, without the leading v."
 
   validation {
@@ -64,8 +64,8 @@ variable "checksums" {
   type        = map(string)
   description = "SHA-256 of the gzipped Linux binary for each architecture, x86_64 and aarch64, from the release page. Change these with velociraptor_version."
   default = {
-    x86_64  = "c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8"
-    aarch64 = "f28e097c98bee125bf65adfe64937c9699b4d77742b7ab12f186a065298e72c3"
+    x86_64  = "890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157"
+    aarch64 = "908eda7aaaf46f4a988b282cabbe7844c273ad185d5c9846aa33518ff5e2708c"
   }
 
   validation {

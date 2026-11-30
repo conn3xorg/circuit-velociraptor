@@ -67,7 +67,7 @@ The cost is one more value you have to keep and pass on every run. The nonce doe
 
 `admin_password` reaches the server as a root-owned file the server can read, `/etc/velociraptor/admin_password`. The circuit then asks the running server, through its local API, to create the user with that file as the password, so the password is never on a command line either. Change `admin_password` and the next apply sets the new one.
 
-The circuit also makes an API client certificate called `conn3x`, with the administrator role, in `/etc/velociraptor/api.config.yaml`, readable by root only. Conn3x uses it to create the admin. You can use it too:
+The circuit also makes an API client certificate called `conn3x`, with the administrator and api roles, in `/etc/velociraptor/api.config.yaml`, readable by root only. Conn3x uses it to create the admin. You can use it too:
 
 ```sh
 velociraptor --api_config /etc/velociraptor/api.config.yaml query "SELECT client_id, os_info.hostname FROM clients()"
@@ -139,8 +139,8 @@ Before either circuit runs, the `conn3x_host` data source reads each host's arch
 | `ssh_private_key_file` | string | `null` | Path to a private key. When null, Conn3x uses the SSH agent. |
 | `ssh_known_hosts_file` | string | `null` | known_hosts file to check host keys against. When null, `~/.ssh/known_hosts`. Not used for a host object with `host_key`. |
 | `ssh_become` | bool | `false` | Run commands as root through sudo. Set it when `ssh_user` isn't root. |
-| `velociraptor_version` | string | `"0.77.3"` | Velociraptor release to install, without the leading `v`. |
-| `checksums` | map(string) | 0.77.3's | SHA-256 of the gzipped Linux binary, `velociraptor-vVERSION-linux-amd64.gz` or `-arm64.gz`, for `x86_64` and `aarch64`, from the release page. Change these with `velociraptor_version`. |
+| `velociraptor_version` | string | `"0.77.4"` | Velociraptor release to install, without the leading `v`. |
+| `checksums` | map(string) | 0.77.4's | SHA-256 of the gzipped Linux binary, `velociraptor-vVERSION-linux-amd64.gz` or `-arm64.gz`, for `x86_64` and `aarch64`, from the release page. Change these with `velociraptor_version`. |
 | `server_url` | string | `null` | URL clients reach the server on, such as `"https://dfir.example.com:8000/"`, with the trailing slash. When null, `https://SERVER_ADDRESS:FRONTEND_PORT/`. |
 | `frontend_address` | string | `"0.0.0.0"` | Address the server listens on for clients. |
 | `frontend_port` | number | `8000` | Port the server listens on for clients. |

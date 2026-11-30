@@ -210,6 +210,17 @@ circuit "velociraptor_server" {
     }
   }
 
+  # Velociraptor 0.77.4 took ANY_QUERY out of the administrator role
+  # (Velocidex/velociraptor#5133), and only the api role grants it now.
+  # acl grant replaces the roles, so this also fixes certificates made
+  # before, and it's harmless on older releases, whose api role is the same.
+  step "api_role" {
+    command {
+      command  = "runuser -u velociraptor -- velociraptor --config ${local.config} acl grant conn3x --role administrator,api"
+      triggers = { roles = "administrator,api", api_client = conn3x_command.velociraptor_server__api_client[each.key].revision }
+    }
+  }
+
   step "unit" {
     file {
       path    = "/etc/systemd/system/velociraptor_server.service"
@@ -245,6 +256,7 @@ circuit "velociraptor_server" {
         binary = conn3x_link.velociraptor_server__link[each.key].revision
         config = conn3x_command.velociraptor_server__merge[each.key].revision
         unit   = conn3x_file.velociraptor_server__unit[each.key].revision
+        role   = conn3x_command.velociraptor_server__api_role[each.key].revision
       }
     }
   }
@@ -260,6 +272,7 @@ circuit "velociraptor_server" {
         config = conn3x_command.velociraptor_server__merge[each.key].revision
         unit   = conn3x_file.velociraptor_server__unit[each.key].revision
         owner  = conn3x_command.velociraptor_server__datastore_owner[each.key].revision
+        role   = conn3x_command.velociraptor_server__api_role[each.key].revision
       }
     }
   }
