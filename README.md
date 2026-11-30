@@ -67,7 +67,7 @@ The cost is one more value you have to keep and pass on every run. The nonce doe
 
 `admin_password` reaches the server as a root-owned file the server can read, `/etc/velociraptor/admin_password`. The circuit then asks the running server, through its local API, to create the user with that file as the password, so the password is never on a command line either. Change `admin_password` and the next apply sets the new one.
 
-The circuit also makes an API client certificate called `conn3x`, with the administrator role, in `/etc/velociraptor/api.config.yaml`, readable by root only. Conn3x uses it to create the admin. You can use it too:
+The circuit also makes an API client certificate called `conn3x`, with the administrator and api roles, in `/etc/velociraptor/api.config.yaml`, readable by root only. Conn3x uses it to create the admin. You can use it too:
 
 ```sh
 velociraptor --api_config /etc/velociraptor/api.config.yaml query "SELECT client_id, os_info.hostname FROM clients()"
